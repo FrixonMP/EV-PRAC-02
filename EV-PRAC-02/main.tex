@@ -1,1 +1,118 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[a4paper, top=1.6cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
 
+\definecolor{uteqgreen}{HTML}{0B6E3D}
+\definecolor{uteqgray}{HTML}{F2F4F3}
+\definecolor{uteqline}{HTML}{CCCCCC}
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textbf{UTEQ} $\cdot$ Ingeniería de Requerimientos (ISR-401)}
+\rhead{\small EV-PRAC-02 $\cdot$ Parte P $\cdot$ Paralelo A}
+\lfoot{\small Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\rfoot{\small Página \thepage\ de \pageref{LastPage}}
+
+\begin{document}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\color{uteqgreen}}l X @{}}
+\toprule
+\multicolumn{2}{@{}l}{\large\textbf{\color{uteqgreen}Universidad Técnica Estatal de Quevedo}} \\
+\multicolumn{2}{@{}l}{\small Facultad de Ciencias de la Computación $\cdot$ Carrera de Software} \\
+\midrule
+Evaluación & EV-PRAC-02 $\cdot$ Evaluación parcial de las unidades I y II $\cdot$ Parte P: prueba práctica escrita \\
+Campo & Detalle \\
+Estudiante & Fixon Fernando Moran Pilaguano \\
+Paralelo y fecha & A $\cdot$ miércoles 9 de diciembre de 2026 \\
+Resultado de aprendizaje & Aplica técnicas de elicitación y análisis de requisitos para identificar, clasificar y modelar requisitos. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.35cm}
+
+\section*{\color{uteqgreen}T1. Clasificación}
+
+\begin{itemize}
+    \item \textbf{R01 — Funcional:} Define que registra el recolector como el código de socio, litros y hora en tableta durante la ruta de recolección.
+    \item \textbf{R02 — Requisito de dominio:} Refleja la regla sanitaria del negocio de rechazar leche fuera del rango de acidez permitido en Quevedo.
+    \item \textbf{R03 — No funcional:} Fija el tiempo máximo que es menos 3 s en 95\% de casos con 4 recolectores simultáneos para evitar que la leche se dañe.
+    \item \textbf{R04 — Restricción:} Obliga a usar el servicio web del sistema contable ya existente de la asociación para obtener datos de socios.
+    \item \textbf{R05 — No funcional:} Establece que un recolector nuevo registre su primera entrega en menos de 2 minutos.
+    \item \textbf{R06 — No funcional:} Exige cifrar pagos y cuentas bancarias y restringir su consulta al contador según la LOPDP y la postura de calidad.
+    \item \textbf{R07 — No funcional:} Permite operar sin señal celular hasta 6 horas en ruta.
+    \item \textbf{R08 — Restricción:} Limita la arquitectura a aplicación web en el servidor actual alineado con la capacidad de mantenimiento.
+    \item \textbf{R09 — Restricción:} Impone límite de proyecto que condicionan el alcance técnico.
+    \item \textbf{R10 — No requisito:} Describe el estado actual que se realiza de forma manual.
+    \item \textbf{R11 — Funcional:} Especifica el cálculo de liquidación quincenal de cada socio necesario para pagar a tiempo.
+    \item \textbf{R12 — Funcional:} Define la alerta automática al gerente cuando un socio entrega un 30\% bajando su promedio de las ultimas 4 semanas.
+    \item \textbf{R13 — Funcional:} Propone una app móvil nativa para que socios consulten entregas y próximo pago, pedida por el gerente.
+\end{itemize}
+
+\section*{\color{uteqgreen}T2. MoSCoW}.
+
+\begin{itemize}
+    \item \textbf{R01 - Must -} Base de la captura de entregas en rutas para alimentar acopio y liquidación.
+    \item \textbf{R02 - Must -} Regla sanitaria obligatorio y no negociable según calidad para evitar leche no apta.
+    \item \textbf{R03 - Must -} Crítico en temporada de lluvia hasta 150 entregas para que la leche no se dañe antes de terminar.
+    \item \textbf{R04 - No priorizado en MoSCoW -} Es una integración con sistema contable existente impuesta como restricción técnica, no una funcionalidad de usuario.
+    \item \textbf{R05 - Could -} Ayuda en pantalla de menos de 2 minutos para nuevos recolectores útil para capacitación rápida, pero secundaria frente a R01 y R03.
+    \item \textbf{R06 - Should -} Cumplimiento legal LOPDP y confidencialidad de pagos muy relevante pero acoplado al módulo de liquidación.
+    \item \textbf{R07 - Must -} Indispensable porque en la ruta casi no hay señal en trayectos de hasta 6 horas y depende de R01.
+    \item \textbf{R08 - Should -} Alinea el despliegue con el servidor disponible y mantenimiento del encargado de sistemas dentro del presupuesto.
+    \item \textbf{R09 - No priorizado en MoSCoW-} Es una restricción de cronograma  y presupuesto  del proyecto.
+    \item \textbf{R10 - No priorizado en MoSCoW-} Es un dato del contexto actual del uso de cuaderno y calculo manual.
+    \item \textbf{R11 - Must -} Necesario para pagar a tiempo la liquidación quincenal y reducir llamadas diarias de socios al gerente.
+    \item \textbf{R12 - Could -} Alerta de caída del 30\% en 4 semanas aporta control gerencial.
+    \item \textbf{R13 - Won't -} App móvil nativa de Android e iOS  el encargado de sistemas advierte que no cabe en el plazo ni en los  10 000 USD.
+\end{itemize}
+
+\section*{\color{uteqgreen}T3. Votación ponderada}
+
+\begin{itemize}
+    \item \textbf{R01:} $0,4(5) + 0,3(5) + 0,2(4) + 0,1(3) = 2,0 + 1$
+    \item \textbf{R07:} $0,4(4) + 0,3(5) + 0,2(3) + 0,1(1) = 1,6 + 1$
+    \item \textbf{R11:} $0,4(5) + 0,3(3) + 0,2(3) + 0,1(2) = 2,0 + 0$
+    \item \textbf{R06:} $0,4(4) + 0,3(2) + 0,2(5) + 0,1(4) = 1,6 + 0$
+    \item \textbf{R03:} $0,4(3) + 0,3(5) + 0,2(2) + 0,1(4) = 1,2 + 1$
+    \item \textbf{R12:} $0,4(3) + 0,3(4) + 0,2(4) + 0,1(2) = 1,2 + 1$
+    \item \textbf{R02:} $0,4(3) + 0,3(2) + 0,2(5) + 0,1(3) = 1,2 + 0$
+    \item \textbf{R05:} $0,4(2) + 0,3(4) + 0,2(2) + 0,1(3) = 0,8 + 1$
+    \item \textbf{R13:} $0,4(5) + 0,3(1) + 0,2(1) + 0,1(1) = 2,0 + 0$
+\end{itemize}
+
+\subsection*{Orden de mayor a menor puntaje}
+\begin{enumerate}
+    \item \textbf{R01} (4,60)
+    \item \textbf{R07} (3,80)
+    \item \textbf{R11} (3,70)
+    \item \textbf{R06} (3,60)
+    \item \textbf{R03} (3,50)
+    \item \textbf{R12} (3,40)
+    \item \textbf{R02} (3,10)
+    \item \textbf{R05} (2,70)
+    \item \textbf{R13} (2,60)
+\end{enumerate}
+
+\begin{enumerate}
+    \item \textbf{R02} En la votación quedo séptimo porque recolectores (2) y gerente (3) votaron moderado, pero MoSCoW pasa \textbf{Must} por ser norma sanitaria.
+    \item \textbf{R06} Por puntaje esta arriba de R03, R12 y R02, pero en MoSCoW se ubica en \textbf{Should} para respetar el tope del 60\% de Must.
+\end{enumerate}
+
+\end{document}
